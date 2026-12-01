@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 打包产物
+build/
+dist/
+*.spec
+
+# 虚拟环境
+.venv/
+venv/
+
+# 本地配置与临文件
+*.log
+.DS_Store
+Thumbs.db
