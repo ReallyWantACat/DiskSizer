@@ -148,6 +148,11 @@ python -m unittest discover -s tests
 - 非管理员运行时，系统保护目录不计入，总量会比实际偏小
 - 没有做扫描结果缓存，每次启动都重新扫描
 
+## 作者
+
+**WYJ**（GitHub: [@ReallyWantACat](https://github.com/ReallyWantACat)）
+邮箱：2998426991@qq.com
+
 ## License
 
 MIT
