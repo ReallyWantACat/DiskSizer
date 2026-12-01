@@ -33,9 +33,17 @@ folder list + treemap, drive switcher, recycle-bin cleanup and a content-based d
 
 ---
 
-## 快速开始
+## 下载
 
-### 直接用源码运行
+不需要 Python 环境，直接下载单文件程序：
+
+**[⬇ 下载 DiskSizer.exe（v1.0.0）](https://github.com/ReallyWantACat/DiskSizer/releases/latest/download/DiskSizer.exe)**
+
+双击运行即可，首次启动会解压到临时目录（约 2–3 秒）。
+
+> 程序没有做代码签名，首次运行时 Windows 可能提示「未知发布者」，选择「仍要运行」即可。
+
+## 从源码运行
 
 ```powershell
 pip install -r requirements.txt
@@ -53,12 +61,13 @@ python run.py --cli D:\ --top 10 --json out.json
 ### 打包成 exe
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File build.ps1
+powershell -ExecutionPolicy Bypass -File build.ps1                 # 目录版，启动快
+powershell -ExecutionPolicy Bypass -File build.ps1 -SingleFile     # 单文件版，方便分享
 ```
 
-产物在 `dist\DiskSizer\DiskSizer.exe`，双击即可运行，不需要 Python 环境。
-
-可选参数：`-Deploy "D:\Tools\DiskSizer"` 在打包后把整个目录复制到指定位置。
+- 目录版产物在 `dist\DiskSizer\DiskSizer.exe`，不解压、启动快。
+- 单文件版产物是 `dist\DiskSizer.exe`（约 10.7 MB），首次启动会解压到临时目录。
+- 可选参数 `-Deploy "D:\Tools\DiskSizer"` 在打包后复制到指定位置。
 
 ---
 
