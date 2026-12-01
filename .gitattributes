@@ -1,0 +1,5 @@
+# 统一按 LF 存储，检出时由 Git 决定换行
+* text=auto eol=lf
+
+*.png binary
+*.ico binary
