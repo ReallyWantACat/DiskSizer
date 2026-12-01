@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+import gc
 import os
 import shutil
 import sys
@@ -59,9 +60,17 @@ class UiSmokeTest(unittest.TestCase):
     def tearDown(self) -> None:
         try:
             self.app.cancel.set()
+            # 等后台扫描线程退出，避免它在解释器关闭时才释放 Tk 对象
+            for _ in range(100):
+                if not self.app.scanning:
+                    break
+                self.win.update()
+                time.sleep(0.02)
             self.win.destroy()
         except Exception:
             pass
+        # 在主线程上回收，避免 "Tcl_AsyncDelete: async handler deleted by the wrong thread"
+        gc.collect()
         shutil.rmtree(self.tmp, ignore_errors=True)
 
     # ------------------------------------------------------------------

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gc
 import os
 import shutil
 import sys
@@ -52,6 +53,8 @@ class DupWindowTest(unittest.TestCase):
             self.win.destroy()
         except Exception:
             pass
+        # 在主线程回收 Tk 对象，避免解释器退出时报 Tcl_AsyncDelete
+        gc.collect()
         shutil.rmtree(USER_ROOT, ignore_errors=True)
 
     def _open(self, root: str) -> DupWindow:
